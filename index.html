@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <script>
+            (function () {
+                window.__zynerdxInstallPrompt = null;
+                window.addEventListener('beforeinstallprompt', function (e) {
+                    e.preventDefault();
+                    window.__zynerdxInstallPrompt = e;
+                    window.dispatchEvent(new Event('zynerdx-install-ready'));
+                });
+                window.addEventListener('appinstalled', function () {
+                    window.__zynerdxInstallPrompt = null;
+                    window.dispatchEvent(new Event('zynerdx-install-ready'));
+                });
+            })();
+        </script>
+        <link rel="icon" type="image/svg+xml" href="/zynerdx-icon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/zynerdx-32.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
+        <link rel="shortcut icon" href="/zynerdx-favicon.ico" />
+        <link rel="apple-touch-icon" href="/icon-192.png?v=3" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#10B981" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            ZynErdx — Collaborative Database Reverse-Engineering & ER Studio
+        </title>
+        <meta
+            name="description"
+            content="Reverse-engineer any database in seconds with a single Smart Query. Visualize interactive ER diagrams and collaborate live in zero-login team rooms via code, link, or QR."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="ZynErdx — Collaborative Database Reverse-Engineering & ER Studio"
+        />
+        <meta
+            property="og:description"
+            content="Reverse-engineer any database in seconds with a single Smart Query. Visualize interactive ER diagrams and collaborate live in zero-login team rooms."
+        />
+        <meta property="og:image" content="/logo.svg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="ZynErdx — Collaborative Database Reverse-Engineering & ER Studio"
+        />
+        <meta
+            name="twitter:description"
+            content="Reverse-engineer any database in seconds with a single Smart Query and collaborate live with your team."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+            rel="stylesheet"
+        />
+        <script src="/config.js"></script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
